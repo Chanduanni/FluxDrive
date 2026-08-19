@@ -1,0 +1,2070 @@
+/* RESET */
+html{
+
+    scroll-behavior: smooth;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY BACKGROUND #e9a2c3, #a2e7e9, #021117,  new one- #E40078 */
+body {
+
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background:
+        linear-gradient(
+            135deg,
+            #a29577,
+            #aac3cd
+        );
+
+    overflow-x: hidden;
+    color: #111;
+}
+body::before{
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255,255,255,0.08),
+            transparent 35%
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* #e9a2c3 its that looker also good */
+
+/* ================= HEADER ================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+/* LOGO */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #110404;
+    cursor: pointer;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.logo:hover {
+    text-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
+    transition: 0.3s;
+}
+
+.logo-image {
+    height: 50px;
+    width: 50px;
+}
+
+/* TITLE SECTION */
+.title-section {
+    text-align: right;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+/* MAIN TITLE */
+.main-title {
+    font-size: 36px;
+    animation: fadeIn 2s ease-in-out;
+    color: black;
+}
+
+/* TAGLINE */
+.tagline {
+    font-size: 16px;
+    color: black;
+    margin-top: 5px;
+    animation: fadeIn 3s ease-in-out;
+}
+.main-title {
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #101820;
+
+    text-shadow:
+        0 2px 10px rgba(255,255,255,0.25);
+
+    animation: fadeIn 2s ease-in-out;
+}
+.car-image,
+.scooty-image{
+
+    filter:
+        drop-shadow(0 10px 30px rgba(0,0,0,0.25));
+
+    transition: 0.5s ease;
+}
+
+.car-image:hover,
+.scooty-image:hover{
+
+    transform:
+    translateX(-100px)
+    scale(1.02);
+
+    filter:
+        drop-shadow(0 0 35px rgba(0,255,255,0.35));
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LEFT SIDE */
+.hero-left {
+    flex: 1;
+    text-align: right;
+    padding-bottom: 25px;
+}
+/* CAR IMAGE */
+.car-image {
+    
+    height: 500px;
+    width: 500px;
+    transform: translateX(-200px);
+    opacity: 0;
+    animation: carEntry 2s ease-out forwards, float 3s ease-in-out infinite;
+}
+
+/* RIGHT SIDE */
+.hero-right {
+    flex: 1;
+    text-align: right;
+    padding-top: 25px;
+}
+/* Scooty image */
+.scooty-image{
+    height: 500px;
+    width: 500px;
+    transform: translateX(200px);
+    opacity: 0;
+    animation: carEntry 2s ease-out forwards, float 3s ease-in-out infinite;
+}
+/* CAR NAME */
+.car-name, .scooty-name {
+    font-size: 25px;
+    text-align: center;
+    color: black;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* CAR TAG */
+.car-tag {
+    margin-top: 10px;
+    font-size: 18px;
+    color: black;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+/* ICONS */
+.icons {
+    margin-top: 20px;
+    font-size: 26px;
+}
+
+
+
+
+/* ==== interior ====*/
+.interior {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FULL BACKGROUND IMAGE */
+.interior-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* very important */
+    top: 0;
+    left: 0;
+    filter: brightness(0.6); /* cinematic dark */
+}
+
+/* TEXT ON TOP */
+.interior-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    opacity: 0;
+    transition: 1s ease;
+}
+
+
+
+/* ================= SCENARIOS ================= */
+.scenarios {
+    padding: 80px 20px;
+}
+
+/* TITLE */
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+/* CARD CONTAINER */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.scenario-card {
+    width: 350px;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* BACKGROUND IMAGE */
+.card-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+/* DARK OVERLAY */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white;
+}
+
+/* HOVER EFFECT */
+.scenario-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(0,247,255,0.6);
+}
+
+/* IMAGE ZOOM */
+.scenario-card:hover .card-bg { 
+    transform: scale(1.1);
+}
+.scenario-card:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.03);
+
+    box-shadow:
+        0 20px 45px rgba(0,247,255,0.35);
+}
+
+
+/* ==== Near car icons =====*/
+.left-cards {
+    position: absolute;
+    left: 30px;
+    top: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* EACH CARD */
+.circle-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* CIRCLE ICON */
+.circle-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* HOVER */
+.circle-icon:hover {
+    transform: scale(1.15);
+    background: rgba(255,255,255,0.3);
+    box-shadow:
+        0 0 18px rgba(255,255,255,0.3);
+}
+
+/* TEXT */
+.circle-card h5 {
+    font-size: 12px;
+    opacity: 0.8;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+
+
+
+
+
+/* ==== Home Scenario =====*/
+.home-scenario {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    display: none;
+    z-index: 2000;
+
+    /* ✅ PLAIN BACKGROUND */
+    background: linear-gradient(135deg, #e9ecf1, #d4d9e2);
+}
+
+
+/* MAIN CARD */
+.home-container {
+    width: 95%;
+    height: 90vh;
+
+    margin: auto;
+    margin-top: 5vh;
+
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+
+    border-radius: 25px;
+
+    display: flex;
+    padding: 30px;
+    
+}
+
+.home-container {
+    position: relative;
+    padding-bottom: 120px; /* 🔥 ADD THIS */
+}
+
+
+/* LEFT SIDE */
+.home-left {
+    flex: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* IMAGE */
+.house-image {
+    width: 200%;
+    height: 103%;
+    border-radius: 20px;        
+    margin-left: 170px;
+    transition: 1s ease;
+}
+
+
+/* ================= PLUG BASE ================= */
+.plug {
+    position: absolute;
+    left: 22%;
+    bottom: 18%;
+    font-size: 32px;
+
+    animation: plugPulse 1.5s infinite;
+}
+
+/* wire line */
+.plug::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 3px;
+    background: #00f7ff;
+    left: -70px;
+    top: 50%;
+    opacity: 0.6;
+}
+
+/* ================= GLOW EFFECT ================= */
+#plugIcon.glow {
+    animation: plugGlow 1s infinite alternate;
+}
+
+/* glow animation */
+@keyframes plugGlow {
+    from {
+        box-shadow: 0 0 5px #00ff88;
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 20px #00ff88;
+        transform: scale(1.1);
+    }
+}
+
+/* ================= BASE PULSE ================= */
+@keyframes plugPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+#plugCardIcon.glow {
+    animation: plugGlow 1s infinite alternate;
+    background-color: #16c3ee;
+}
+
+
+#navCardIcon.glow {
+    animation: plugGlow 1s infinite alternate;
+    background-color: #d6dede;
+}
+.nav-img{
+    background-color: #ddd6d3;
+    height: 30px;
+    width: 30px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* Battery icon - right side */
+.system-alert {
+    position: fixed;   /* 🔥 important (not absolute) */
+    top: -90px;        /* start hidden above */
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #111;
+    color: #fff;
+
+    padding: 14px 22px;
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    transition: top 0.4s ease;
+
+    z-index: 99999;
+}
+/* SHOW (slide down) */
+.system-alert.show {
+    top: 20px;
+}
+/* COLORS */
+.system-alert.low {
+    background: orange;
+}
+.system-alert.critical {
+    background: red;
+}
+.system-alert.normal{
+    background: rgba(88, 233, 4, 0.748);
+}
+.system-alert {
+    backdrop-filter: blur(10px);
+}
+
+
+/*demo code */
+
+.alert-popup {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+
+    border-radius: 20px;
+    padding: 25px;
+
+    width: 270px;
+    text-align: center;
+    color: #fff;
+
+    display: none;
+    animation: popupIn 0.4s ease;
+}
+
+/* BUTTON GROUP */
+.alert-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* BASE BUTTON */
+.btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* INDIVIDUAL STYLES */
+.plug-btn {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+}
+
+.station-btn {
+    background: linear-gradient(45deg, #ffd166, #ff9f1c);
+    color: black;
+}
+
+.close-btn {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* HOVER */
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* ANIMATION */
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+.alert-glow {
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px red;
+        background: red;
+    }
+    to {
+        box-shadow: 0 0 20px red;
+        background: orangered;
+    }
+}
+
+
+
+/* interuption */
+.interruption-box {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+
+    text-align: center;
+    display: none;
+}
+.interruption-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.interruption-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/*---- Bottom card start here ----*/
+/* 🔻 BOTTOM PANEL (CENTER FIX) */
+.bottom-panel {
+    position: absolute;
+    bottom: 20px;
+
+    left: 50%;
+    transform: translateX(-58%);  /* ✅ CENTER FIX */
+
+    width: 65%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+ 
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.3);
+
+    border-radius: 20px;
+    padding: 10px 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* EACH SECTION */
+.panel-section {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+/* remove last border */
+.panel-section:last-child {
+    border-right: none;
+}
+
+.panel-section h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.panel-section p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.panel-section button {
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: none;
+    background: #00c2ff;
+    color: white;
+    cursor: pointer;
+}
+#mapPanel {
+    position: relative;
+}
+
+/*-- Map --*/
+.map-overlay {
+    position: absolute;
+    inset: 0;
+     
+    display: none;              /* 🔥 IMPORTANT */
+    justify-content: center;
+    align-items: flex-start;    /* ✅ TOP ALIGN */
+
+    padding-top: 20px;          /* little down from top */
+    z-index: 10;
+}
+
+/* 📍 MAP CARD */
+.map-card {
+    position: absolute;
+
+    bottom: 100%;          /* ✅ place ABOVE map box */
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin-bottom: 15px;   /* small gap */
+
+    width: 260px;
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.651);
+    color: #e7dabc; 
+    border-radius: 12px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    z-index: 20;
+}
+
+.home-container {
+    position: relative;
+}
+ 
+
+.station-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+button:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+/* default disabled look */
+#viewMapBtn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* active state */
+#viewMapBtn.active {
+    opacity: 1;
+    pointer-events: auto;
+} 
+
+
+.chat-bubble {
+    position: absolute;
+    top: 30%;
+    left: 35%;
+
+    background: white;
+    padding: 12px 18px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    display: none;
+    font-size: 14px;
+}
+
+
+ 
+/* RIGHT SIDE */
+.home-right {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+ 
+/* DASHBOARD */
+.dashboard {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.1);    /* rgba(219, 54, 54, 0.1);*/
+    padding: 15px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    color: rgb(46, 44, 44);
+    min-width: 200px;
+}
+/* Inside the card*/
+.card h4 {
+    display: flex;
+    align-items: center;   /* FIX: vertical center */
+    gap: 8px;
+    margin: 0;
+    
+    font-weight: 500;      /* light bold (not heavy) */
+    font-size: 18px;
+    color: #666;
+    padding-bottom: 3px;
+}
+/* Card Icon img*/
+.icon-img {
+    height: 35px;
+    width: 35px;
+    object-fit: contain;
+    display: block;   /* removes extra inline space */
+    filter:
+        drop-shadow(0 0 6px rgba(255,255,255,0.15));
+}
+.icon-img,
+.nav-img,
+.logo-image{
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+.sub-text {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+
+
+.charge-icon {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+
+.battery-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.battery-fill {
+    height: 100%;
+    width: 64%;
+    background: #00f7ff;
+    border-radius: 10px;
+    transition: 0.5s;
+    font-weight: 900;
+}
+
+/* TOGGLE SWITCH */
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.toggle input {
+    display: none;
+}
+
+.slider {
+    width: 40px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+}
+
+.slider::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #00f7ff;
+}
+
+input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+
+
+/* ================= ANIMATIONS ================= */
+/* FADE */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAR ENTRY */
+@keyframes carEntry {
+    to {
+        opacity: 1;
+        transform: translateX(-100px);
+    }
+}
+
+/* FLOAT */
+@keyframes float {
+    0%, 100% {
+        transform: translateX(-100px) translateY(0);
+    }
+    50% {
+        transform: translateX(-100px) translateY(-10px);
+    }
+}
+
+.fade-out {
+    animation: fadeOut 1s forwards;
+}
+
+.fade-in {
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+
+
+
+
+
+/* === 🔻 OUTSIDE CONTAINER === */
+/* OUTSIDE SCENARIO FULL SCREEN */
+.outside-scenario {
+
+    display: none;
+    width: 100%;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3a6155,
+            #5a5b5b,
+            #a3aaa5
+        );
+
+    overflow: hidden;
+}
+
+/* SAME STRUCTURE AS HOME */
+.outside-container {
+    display: flex;
+    height: 100%;
+    padding: 40px;
+    gap: 40px;
+}
+
+/* LEFT SIDE */
+.outside-left {
+    flex: 2;
+    position: relative;
+}
+ 
+.outside-car {
+    width: 105%;
+    height: 90%;
+    border-radius: 20px;
+    margin-left: 145px;
+    transition: 1s ease;
+}
+
+
+/* RIGHT SIDE */
+.outside-right {
+    flex: 1;
+}
+
+/* STATION NAME */
+.station-name {
+    position: absolute;
+    top: 20px;
+    left: 70%;
+    transform: translateX(-50%);
+
+    background: rgba(0,0,0,0.7);
+    color: white;
+
+    padding: 8px 18px;
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+/* CHAT */
+.outside-chat {
+    position: absolute;
+    bottom: 70px;
+    left: 70%;
+    transform: translateX(-50%);   /* 🔥 CENTER FIX */
+
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+
+    padding: 10px 18px;
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    backdrop-filter: blur(6px);
+    margin-bottom: 5px;
+}
+
+.card h3 {
+    transition: all 0.4s ease;
+}
+.card.updated {
+    transform: scale(1.05);
+}
+
+.charge-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.charge-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+}
+
+.charge-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+
+
+
+/* ---- right cards ---- */
+
+.road-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    position: absolute;
+    right: 5%;
+    top: 46%;
+    transform: translateY(-50%);
+}
+
+/* PREMIUM ROAD CARD */
+.road-card {
+
+    border-radius: 18px;
+
+    padding: 5px 10px;
+
+    color: #ffffff;
+
+    min-width: 180px;
+
+    border: 1px solid rgba(255,255,255,0.10);
+
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.18);
+
+    transition: all 0.3s ease;
+
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+.road-card::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.12),
+            transparent 40%
+        );
+
+    pointer-events: none;
+}
+.road-card{
+
+    position: relative;
+}
+
+/* HOVER EFFECT */
+.road-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+}
+
+/* CARD TITLE */
+.road-card h4 {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    opacity: 0.8;
+
+    margin-bottom: 10px;
+}
+
+/* CARD VALUE */
+.road-card h3 {
+
+    font-size: 20px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+.card,
+    .road-card,
+    .bottom-live-card,
+    .scenario-card{
+
+        will-change: transform;
+    }
+
+
+
+/* INDIVIDUAL CARD COLORS */
+
+.battery-card {
+    margin-top: 10px;
+    border-left: 4px solid #00ff88;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(146, 184, 153, 0.97),
+            rgba(255, 255, 255, 0.05)
+        );
+}
+
+.charging-card {
+    border-left: 4px solid #00c3ff;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,195,255,0.18),
+            rgba(255,255,255,0.05)
+        );
+}
+
+.time-card {
+    border-left: 4px solid #ffd93d;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,217,61,0.18),
+            rgba(255,255,255,0.05)
+        );
+}
+
+.cost-card {
+    border-left: 4px solid #ff7a00;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,122,0,0.18),
+            rgba(255,255,255,0.05)
+        );
+}
+
+.status-card {
+    border-left: 4px solid #823ada;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(157,78,221,0.18),
+            rgba(255,255,255,0.05)
+        );
+}    
+
+/* ACTIVE CHARGING EFFECT */
+.active-card {
+    box-shadow:
+        0 0 12px rgba(0,255,150,0.5),
+        0 0 30px rgba(0,255,150,0.25);
+}
+
+#outsideBatteryFill {
+    width: 0%;
+    transition: 1s;
+}
+
+
+
+/* ===== OUTSIDE BOTTOM ===== */
+/* ===== IMMERSIVE OUTSIDE PANEL ===== */
+.outside-bottom{
+
+    position: absolute;
+
+    bottom: 9px;   /* 🔥 move slightly down */
+
+    left: 180px;
+    right: 50px;
+
+    display: flex;
+    gap: 10px;
+
+    z-index: 5;
+}
+
+/* FLOATING GLASS CARDS */
+
+.bottom-live-card{
+    height: 80px;
+    width: 240px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    border-radius: 24px;
+
+    padding: 10px 16px;
+
+    color: rgb(57, 32, 32);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+
+    transition: 0.3s;
+}
+
+/* HOVER */
+
+.bottom-live-card:hover{
+
+    transform: translateY(-5px);
+
+    background: rgba(255,255,255,0.12);
+}
+
+/* TITLE */
+
+.bottom-live-card h4{
+
+    font-size: 15px;
+
+    opacity: 0.8;
+
+    margin-bottom: 10px;
+}
+
+/* VALUE */
+
+.bottom-live-card p{
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+.outside-scenario{
+    position: relative;
+}
+
+
+
+
+
+.battery-ring{
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background:
+    conic-gradient(#00ff99 0deg, #1c1c1c 0deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 5px;
+    box-shadow:
+        inset 0 0 20px rgba(255,255,255,0.08),
+        0 0 25px rgba(0,255,153,0.18);
+}
+
+.battery-inner{
+    width: 90px;
+    height: 90px;
+
+    background: #111;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* ===== PHASE 8.1 : CHARGING PULSE ===== */
+
+.charging-active {
+
+    animation: chargingPulse 2s infinite;
+}
+@keyframes chargingPulse {
+
+    0%{
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0,255,150,0.2);
+    }
+
+    50%{
+        transform: scale(1.03);
+        box-shadow: 0 0 25px rgba(0,255,150,0.5);
+    }
+
+    100%{
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0,255,150,0.2);
+    }
+}
+
+ 
+/* ===== PHASE 8.2 ===== */
+
+.activity-card{
+
+    position: relative;
+    cursor: pointer;
+}
+
+/* subtle charging hint */
+
+.activity-card::after{
+
+    content: "✨";
+
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    animation: activityBlink 2s infinite;
+}
+
+@keyframes activityBlink{
+
+    0%{ opacity: 0.3; }
+    50%{ opacity: 1; }
+    100%{ opacity: 0.3; }
+}
+
+/* floating mini menu */
+
+.activity-menu{
+
+    position: absolute;
+
+    bottom: 110%;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 180px;
+
+    background: rgba(20,20,20,0.95);
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    display: none;
+
+    flex-direction: column;
+    gap: 8px;
+
+    z-index: 50;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.activity-menu div{
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+.activity-menu div:hover{
+
+    background: rgba(255,255,255,0.1);
+
+    transform: scale(1.03);
+}
+
+
+.activity-glow{
+
+    animation: activityBlink 1s infinite;
+
+    box-shadow:
+    0 0 12px rgba(0,255,180,0.7),
+    0 0 28px rgba(0,255,180,0.35);
+}
+
+@keyframes activityBlink{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.03);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+/* ===== FULL CHARGE BLINK ===== */
+
+.full-charge-glow{
+
+    animation: fullChargePulse 1s infinite;
+}
+
+@keyframes fullChargePulse{
+
+    0%{
+        box-shadow:
+        0 0 0 rgba(0,255,120,0.4);
+    }
+
+    50%{
+        box-shadow:
+        0 0 35px rgba(0,255,120,0.9);
+    }
+
+    100%{
+        box-shadow:
+        0 0 0 rgba(0,255,120,0.4);
+    }
+}
+
+
+
+/* ===== CHARGING COMPLETE POPUP ===== */
+
+.charge-complete-popup{
+
+    position: absolute;
+
+    top: 30px;
+    right: -500px;
+
+    width: 320px;
+
+    background: rgba(20,20,20,0.92);
+
+    backdrop-filter: blur(14px);
+
+    border-radius: 20px;
+
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: white;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.35);
+
+    transition: 0.6s ease;
+
+    z-index: 999;
+}
+
+/* SHOW */
+
+.charge-complete-popup.show{
+
+    right: 30px;
+}
+
+/* ICON */
+
+.complete-icon{
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #00ff99,
+        #00c853
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    animation: batteryBlink 1s infinite;
+}
+
+/* TEXT */
+
+.complete-content h3{
+
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.complete-content p{
+
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* BLINK */
+
+@keyframes batteryBlink{
+
+    0%{
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(0,255,120,0.4);
+    }
+
+    50%{
+        transform: scale(1.08);
+        box-shadow: 0 0 25px rgba(0,255,120,0.8);
+    }
+
+    100%{
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(0,255,120,0.4);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   📱 EV APP NOTIFICATION
+========================= */
+
+
+
+.ev-notify{
+
+    position: absolute;
+
+    top: 100px;
+    left: 85px;
+
+    width: 260px;
+
+    background: rgba(20,20,20,0.88);
+
+    backdrop-filter: blur(14px);
+
+    border-radius: 20px;
+
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: white;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(-40px);
+
+    scale: 0.9;
+
+    transition: 0.6s ease;
+
+    z-index: 10;
+    box-shadow: 0 0 25px rgba(0,255,153,0.2);
+
+    animation: notifyFloat 4s ease-in-out infinite;
+}
+
+/* LEFT EV ICON */
+
+.ev-side-icon{
+
+    position: absolute;
+
+    top: 106px;
+    left: 12px;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: #7E7E7E;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #00ff99;
+
+    font-size: 22px;
+
+    box-shadow: 0 0 18px rgba(0,255,153,0.35);
+
+    z-index: 11;
+}
+.ev-notify::before{
+
+    content: "";
+
+    position: absolute;
+
+    left: -34px;
+    top: 50%;
+
+    width: 34px;
+    height: 2px;
+
+    background: rgba(0,255,153,0.6);
+}
+
+/* SHOW */
+
+.ev-notify.show{
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(0);
+    scale: 1;
+}
+
+/* GREEN DOT */
+
+.notify-dot{
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    background: #00ff99;
+
+    animation: notifyBlink 1s infinite;
+}
+
+/* TEXT */
+
+.ev-notify-content h4{
+
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.ev-notify-content p{
+
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* BLINK */
+
+@keyframes notifyBlink{
+
+    0%{
+        opacity: 0.3;
+    }
+
+    100%{
+        opacity: 1;
+    }
+}
+
+.icon-size {
+    height: 47px;
+    width: 47px;
+}
+
+@keyframes notifyFloat{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-5px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+
+button{
+
+    font-family: inherit;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+button:active{
+
+    transform: scale(0.97);
+}
+.bottom-live-card:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.02);
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,0.28);
+}
+
+
+
+
+/* ===== PHASE 8.4 ===== */
+
+.journey-screen{
+
+    position: fixed;
+
+    inset: 0;
+
+    background: linear-gradient(135deg,#2b3a357d,#1b4332);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease,
+        backdrop-filter 1s ease;
+
+    backdrop-filter: blur(0px);
+
+    z-index: 9999;
+
+    background:
+    linear-gradient(
+        135deg,
+        #02140f,
+        #16352a,
+        #081c15
+    );
+}
+
+.journey-screen.show{
+
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(10px);
+}
+
+.journey-card{
+
+    background: #443647;
+
+    padding: 50px 70px;
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+
+    text-align: center;
+
+    color: rgb(223, 223, 223);
+
+    box-shadow: 0 0 40px rgba(0,255,153,0.3);
+
+    animation: journeyPop 0.8s ease;
+
+    border:
+    1px solid rgba(255,255,255,0.12);
+}
+
+.journey-card h1{
+
+    font-size: 42px;
+    text-shadow:
+    0 0 12px rgba(0,255,153,0.45);
+    text-align: center;
+}
+
+
+.journey-logo{
+
+    width: 90px;
+    margin-top: 30px;
+    opacity: 0.9;
+}
+
+/* Journey text logo */
+.journey-text{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.journey-text p{
+
+    font-size: 18px;
+
+    color: #f1f1f1;
+
+    opacity: 0.9;
+}
+
+.journey-car{
+
+    width: 70px;
+
+    height: 70px;
+
+    object-fit: contain;
+
+    animation: floatCar 3s ease-in-out infinite;
+}
+
+
+
+@keyframes floatCar{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-4px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+/* 🚗 DRIVE EFFECT */
+
+.drive-start{
+
+    animation: driveAway 1.5s ease forwards;
+}
+
+@keyframes driveAway{
+
+    0%{
+
+        transform: translateX(0) scale(1);
+
+        filter: drop-shadow(0 0 0px #00ff99);
+    }
+
+    40%{
+
+        transform: translateX(40px) scale(1.03);
+
+        filter: drop-shadow(0 0 30px #00ff99);
+    }
+
+    100%{
+
+        transform: translateX(900px) scale(0.85);
+
+        opacity: 0;
+    }
+}
+
+@keyframes journeyPop{
+
+    from{
+
+        transform: scale(0.8);
+
+        opacity: 0;
+    }
+
+    to{
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* ===== PHASE 8.4 DRIVE BUTTON ===== */
+
+.drive-btn{
+
+    margin-top: 24px;
+
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00ff99,
+            #00c3ff
+        );
+
+    color: #081c15;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,255,153,0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+    margin-left: 10px;
+    margin-bottom: 5px;
+}
+
+.drive-btn:hover{
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(0,255,153,0.6);
+
+    filter: brightness(1.05);
+}
+@keyframes drivePulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.03);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+
+html,
+body{
+
+    overflow-x: hidden;
+}
+img{
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}

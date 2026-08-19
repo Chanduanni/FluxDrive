@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EV Charging Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="logo"> <img src="ev.png" class="logo-image"> EVision</div>
+        <div class="title-section">
+            <h1 class="main-title">EV Charging Experience</h1>
+            <p class="tagline">Drive the Future. Charge with Intelligence.</p>
+        </div>
+    </header>
+    <section class="hero">
+        <!-- LEFT: CAR -->
+        <div class="hero-left">
+            <img src="evCar1.png" class="car-image">
+            <h2 class="car-name">Harrier EV</h2>
+            <!-- <p class="car-tag">⚡ Smart Electric Drive</p>
+             <div class="icons">
+                ⚡ 🔋 🚗
+            </div>   this tagline feature edit end of the project> -->
+        </div>
+        <!-- RIGHT: CONTENT -->
+        <div class="hero-right">
+            <img src="image.png" class="scooty-image">
+            <p class="scooty-name"> Voltage X </p>
+        </div>
+    </section>
+
+    <section class="interior">
+        <img src="InteriorEV.jpg" class="interior-bg">
+        <div class="interior-content">
+            <h2>Inside the Future</h2>
+            <p>Experience smart, connected EV interiors.</p>
+        </div>
+    </section>
+
+    <section class="scenarios">
+        <h2 class="section-title">Choose Your Situation</h2>
+        <div class="card-container">
+
+            <!-- HOME CARD -->
+            <div class="scenario-card" onclick="openScenario('home')">
+                <img src="home-card.png" class="card-bg">
+
+                <div class="card-overlay">
+                    <h3>🏠 At Home</h3>
+                    <p>Charge at home or find station quickly</p>
+                </div>
+            </div>
+
+            <!-- ROAD CARD -->
+            <div class="scenario-card" onclick="openScenario('road')">
+                <img src="road-card.png" class="card-bg">
+
+                <div class="card-overlay">
+                    <h3>🛣️ On Road</h3>
+                    <p>Find nearby station and continue journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="home-scenario" id="homeScenario">
+        <div class="home-container">
+            
+            <!-- 🔔 SYSTEM ALERT (TOP RIGHT) Battery Icon -->
+            <div id="systemAlert" class="system-alert"></div>
+            <!-- Alert Icon -->
+            <div id="alertPopup" class="alert-popup">
+                <h3>⚠ Battery Status</h3>
+                <p><strong>Level:</strong> <span id="alertLevel">--%</span></p>
+                <p><strong>Condition:</strong> <span id="alertCondition">--</span></p>
+                <div class="alert-actions">
+                    <button class="btn plug-btn">🔌 Plug Charging</button>
+                    
+                    <button class="btn station-btn" type="button" onclick="findStation()">📍 Find Station</button>
+                    <button class="btn close-btn" onclick="closeAlert()">Close ❌</button>
+                </div>
+            </div>
+            <div id="interruptionBox" class="interruption-box">
+                📱 Office call — need to go now!
+                <div class="interruption-actions">
+                    <button onclick="goOutside()">Go Outside →</button>
+                    <button onclick="stayHere()">Continue Charging</button>
+                </div>
+            </div>
+
+            <!-- HIDDEN CONTROL (DON’T SHOW UI) -->
+            <input type="checkbox" id="chargeToggle" style="display:none;">
+
+            <div id="chatBubble" class="chat-bubble">
+                💬 Let’s go to nearest station for fast charging 🚗
+            </div>
+
+            <!-- LEFT SIDE (IMAGE) -->
+            <div class="home-left">
+                <img src="new-house.png" class="house-image">
+                <div class="plug" id="plugIcon">
+                    🔌
+                </div>
+                 
+                <!-- 🟣 FLOATING ICONS -->
+                <div class="left-cards">
+                    <div class="circle-card">
+                        <div class="circle-icon" id="batteryIcon">
+                            <img src="battery-left.png" class="icon-img" id="batteryImg"/>
+                        </div>
+                        <h5>Battery</h5>
+                    </div>
+                    <div class="circle-card">
+                        <div class="circle-icon" id="alertIcon">
+                            <img src="alert-warning.png" class="icon-img"/>
+                        </div>
+                        <h5>Alert</h5>
+                    </div>
+                    <div class="circle-card">
+                        <div class="circle-icon" id="plugCardIcon">
+                            <img src="plug-off.png" class="icon-img"/>
+                        </div>
+                        <h5>Plug</h5>
+                    </div>
+                    <div class="circle-card">
+                        <div class="circle-icon" id="navCardIcon">
+                            <img src="maps.png" class="icon-img"/>
+                        </div>
+                        <h5>Nav</h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE (UI CONTROLS) -->
+            <div class="home-right">
+                <div class="dashboard">
+
+                    <!-- Charging Status -->
+                    <div class="card">
+                        <h4> <img src="battery-pack.png" class="icon-img"/> Charging</h4>
+                        <h3 id="statusText">Connected</h3>
+                    </div>
+
+                    <!-- Battery -->
+                    <div class="card">
+                        <h4 class="card-name"> <img src="charging-station.gif" class="icon-img"/> Battery</h4>
+                        <div class="battery-bar">
+                            <div class="battery-fill" id="batteryFill"></div>
+                        </div>
+                        <h3><span id="batteryText">64%</span></h3>
+                        <p class="sub-text" id="timeText">⏱ Calculating...</p>
+                    </div>
+                    
+                     <!-- Charging Speed -->
+                    <div class="card">
+                        <h4 class="card-name"> <img src="electric-power.gif" class="icon-img"/> Speed</h4>
+                        <h3 id="speedText">Fast Charging</h3>
+                    </div>
+
+                    <!-- Power (kW) -->
+                    <div class="card">
+                        <h4 class="card-name">
+                            <img src="money-bag1.gif" class="icon-img"/> Power
+                        </h4>
+                        <h3 id="powerText">3.3 kW</h3>
+                    </div>
+
+                    <!-- Smart Controls -->
+                    <div class="card">
+                        <p>🎛 Controls</p>
+                        <label class="toggle">
+                            <h3>Charging</h3>
+                            <input type="checkbox" id="chargeToggleUI">
+                            <span class="slider"></span>
+                        </label>
+                        <label class="toggle">
+                            <h3>Eco Mode </h3>
+                            <input type="checkbox" id="ecoToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔻 BOTTOM SMART PANEL -->
+            <div id="bottomPanel" class="bottom-panel">
+
+                <!-- ⚡ Station -->
+                <div class="panel-section" id="stationPanel">
+                    <h4>⚡ Station</h4>
+                    <p id="stationText">Waiting...</p>
+                </div>
+
+                <!-- 🚨 Interruption -->
+                <div class="panel-section" id="interruptPanel">
+                    <h4>🚨 Interruption</h4>
+                    <p id="interruptText">No alerts</p>
+                </div>
+
+                <!-- 🗺 Map -->
+                <div class="panel-section" id="mapPanel">
+                    <h4>🗺 Map</h4>
+                    <button id="viewMapBtn" disabled>View Stations</button>
+                    <!-- 🗺 MAP MODAL -->
+                    <div id="mapOverlay" class="map-overlay">
+                        <div class="map-card">
+                            <h4>📍 Nearby Stations</h4>
+                            <div class="station-item">
+                                <span>⚡ Fast Hub — 1.2 km</span>
+                                <button onclick="selectStation('Fast Charge Hub')">Select</button>
+                                </div>
+                            <div class="station-item">
+                                <span>🔌 City EV — 3.2 km</span>
+                                <button onclick="selectStation('City EV')">Select</button>
+                            </div>
+                            <button onclick="closeMap()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚗 OUTSIDE SCENARIO -->
+    <section id="outsideScenario" class="outside-scenario">
+        <div class="outside-container">
+
+            <!-- LEFT (IMAGE AREA like home) -->
+            <div class="outside-left">
+                
+                <!-- 📱 EV APP NOTIFICATION -->
+                 <div class="ev-side-icon">
+                    <img src="before-notify.png" class="icon-img" id="evNotifyIcon"/>
+                </div>
+                <div id="evNotify" class="ev-notify">
+                    <div class="notify-dot"></div>
+                    <div class="ev-notify-content">
+                        <h4>EV App</h4>
+                        <p>Your EV is ready to drive 🚗</p>
+                    </div>
+                </div> 
+                <!--
+                <div class="ev-app-card">
+                    <div class="ev-app-icon">⚡</div>
+                    <div class="ev-app-text">
+                        <h4>EV App</h4>
+                        <p>Connected</p>
+                    </div>
+                </div> -->
+
+                <img src="outside-car.jpeg" class="outside-car">
+
+                <div class="station-name">📍 Fast Charge Hub</div>
+
+                <!--<div class="plug-point">🔌</div>-->
+                <div id="outsideChat" class="outside-chat">
+                    💬 Charging started at station ⚡
+                    
+                </div>
+            </div>
+
+            <!-- RIGHT (DASHBOARD like home) -->
+            <div class="outside-right">
+                <div class="road-dashboard">
+
+                    <div class="road-card battery-card">
+                        <h4><span><img src="h-battery.png" class="icon-img"/></span> Battery</h4>
+                        <div class="battery-ring">
+                            <div class="battery-inner">
+                                <span id="outsideBattery">--%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="road-card charging-card">
+                        <h4><span> <img src="h-charging.png" class="icon-img"/></span> Charging</h4>
+                        <h3 id="outsideSpeed">--</h3>
+                    </div>
+
+                    <div class="road-card time-card">
+                        <h4><span><img src="h-timer.png" class="icon-img"/></span> Time</h4>
+                        <h3 id="outsideTime">--</h3>
+                    </div>
+
+                    <div class="road-card cost-card">
+                        <h4><span><img src="h-cost.png" class="icon-img"/></span> Cost</h4>
+                        <h3 id="outsideCost">₹0</h3>
+                    </div>
+
+                    <div class="road-card status-card">
+                        <h4><span><img src="h-station.png" class="icon-img"/></span> Station</h4>
+                        <h3 id="outsideStatus">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="outside-bottom">
+            <div class="bottom-live-card">
+                <h4>🚦 Slots</h4>
+                <p id="slotStatus">2 Available</p>
+            </div>
+
+            <div class="bottom-live-card">
+                <h4>👥 Queue</h4>
+                <p id="queueStatus">No Waiting</p>
+            </div>
+
+            <div class="bottom-live-card">
+                <h4>🌐 Network</h4>
+                <p id="networkStatus">Connected</p>
+            </div>
+
+            <div class="bottom-live-card activity-card" onclick="toggleActivityMenu()">
+                <h4>☕ User Activity</h4>
+                <p id="userActivity">Waiting Lounge</p>
+                <div id="activityMenu" class="activity-menu">
+
+                    <div onclick="selectActivity('☕ Coffee Break', event)">
+                        ☕ Coffee
+                    </div>
+
+                    <div onclick="selectActivity('🛍 Shopping', event)">
+                        🛍 Shopping
+                    </div>
+
+                    <div onclick="selectActivity('🎮 Gaming Zone', event)">
+                        🎮 Gaming
+                    </div>
+
+                    <div onclick="selectActivity('🏢 Office Work', event)">
+                        🏢 Office
+                    </div>
+
+                    <div onclick="selectActivity('🚶 Walking Area', event)">
+                        🚶 Walking
+                    </div>
+
+                </div>
+            </div>
+        </div>
+                <!-- ✅ CHARGING COMPLETE NOTIFICATION -->
+        <div id="chargeCompletePopup" class="charge-complete-popup">
+
+            <div class="complete-icon">🔋</div>
+
+            <div class="complete-content">
+                <h3>Charging Complete</h3>
+                <p>Vehicle ready to go 🚗</p>
+            </div>
+
+        </div>
+    </section>
+    <div id="journeyScreen" class="journey-screen">
+        <div class="journey-card">
+            <h1>✅ Journey Ready</h1>
+            <div class="journey-text">
+                <p>Thank you for using EVision</p>
+                <img src="journey-evcar.png" class="journey-car">
+            </div>
+            <img src="Journey-end.gif" class="journey-logo"> 
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
